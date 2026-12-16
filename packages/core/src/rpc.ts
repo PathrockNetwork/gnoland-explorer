@@ -49,9 +49,9 @@ export function redactUrl(url: string): string {
   }
 }
 
-/** Comma-separated RPC_URLS, falling back to the Pathrock archive RPC, then the public gno.land RPC. */
+/** Comma-separated RPC_URLS, falling back to the public gno.land RPC, then the Pathrock archive RPC (offline since 2026-11-18). */
 export function rpcUrlsFromEnv(): string[] {
-  const raw = process.env.RPC_URLS ?? "https://gnoland.archive.pathrocknetwork.org,https://rpc.gno.land";
+  const raw = process.env.RPC_URLS ?? "https://rpc.gno.land,https://gnoland.archive.pathrocknetwork.org";
   return raw
     .split(",")
     .map((s) => s.trim())

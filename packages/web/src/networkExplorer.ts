@@ -1,15 +1,17 @@
 import type { Endpoint } from "./api";
 
-/** Pathrock's gno.land mainnet archive RPC (full state history); it sends `Access-Control-Allow-Origin: *`. */
-export const PUBLIC_RPC = "https://gnoland.archive.pathrocknetwork.org";
-export const PUBLIC_RPC_WS = "wss://gnoland.archive.pathrocknetwork.org/websocket";
-/** The gno.land public RPC, pruned below ~240,000; kept as a failover. */
-export const GNO_RPC = "https://rpc.gno.land";
-/** Pathrock's tx-indexer (GraphQL); also CORS-open. */
-export const PUBLIC_INDEXER = "https://indexer.gnoland.pathrocknetwork.org";
-export const INDEXER_GRAPHQL = "https://indexer.gnoland.pathrocknetwork.org/graphql/query";
+/** The official gno.land public RPC (load-balanced, CORS `*`); pruned below ~240,000. Primary while the Pathrock archive node is offline. */
+export const PUBLIC_RPC = "https://rpc.gno.land";
+/** Pathrock's gno.land mainnet archive RPC (full state history, CORS `*`); offline since the 2026-11-18 chain stall — kept as failover. */
+export const ARCHIVE_RPC = "https://gnoland.archive.pathrocknetwork.org";
+export const ARCHIVE_RPC_WS = "wss://gnoland.archive.pathrocknetwork.org/websocket";
+/** The official public gno.land tx-indexer (GraphQL, CORS `*`); primary while Pathrock's instance is frozen. */
+export const PUBLIC_INDEXER = "https://indexer.gno.land";
+export const INDEXER_GRAPHQL = "https://indexer.gno.land/graphql/query";
+/** Pathrock's tx-indexer (GraphQL, CORS `*`); frozen at block 1,651,500 since 2026-11-18. */
+export const PATHROCK_INDEXER = "https://indexer.gnoland.pathrocknetwork.org";
 /** Endpoints verified to allow browser requests (CORS `*`). */
-const CORS_OPEN = [PUBLIC_RPC, GNO_RPC, PUBLIC_INDEXER, "https://indexer.gno.land"];
+const CORS_OPEN = [PUBLIC_RPC, ARCHIVE_RPC, PUBLIC_INDEXER, PATHROCK_INDEXER];
 export const isCorsOpen = (url: string) => CORS_OPEN.includes(url.replace(/\/+$/, "").toLowerCase());
 
 export const host = (url: string) => { try { return new URL(url).host; } catch { return url; } };
