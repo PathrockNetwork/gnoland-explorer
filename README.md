@@ -17,16 +17,20 @@ The EVM layer of the Monad explorer is replaced by the Tendermint2 RPC and the o
 [`docs/gnoland-context.md`](docs/gnoland-context.md).
 
 ## Endpoints
-Pathrock Network gno.land public infrastructure, set in `.env`:
+Defaults (set in `.env` to override):
 
 | Service | URL |
 |---------|-----|
-| Archive RPC (`RPC_URLS`, first) | `https://gnoland.archive.pathrocknetwork.org` |
+| RPC (`RPC_URLS`, first) | `https://rpc.gno.land` |
+| RPC failover | `https://gnoland.archive.pathrocknetwork.org` |
 | Archive WebSocket | `wss://gnoland.archive.pathrocknetwork.org/websocket` |
-| Transaction indexer (`TX_INDEXER_URL`) | `https://indexer.gnoland.pathrocknetwork.org/graphql/query` |
+| Transaction indexer (`TX_INDEXER_URL`) | `https://indexer.gno.land/graphql/query` |
 
-The archive keeps state for every height. `https://rpc.gno.land` comes second in `RPC_URLS` as a
-failover; it prunes state below about height 240,000.
+The official `rpc.gno.land` prunes state below about height 240,000. The Pathrock archive RPC
+(`gnoland.archive.pathrocknetwork.org`, full state history) and Pathrock's own tx-indexer
+(`indexer.gnoland.pathrocknetwork.org`) are offline since the 2026-11-18 chain stall; the
+defaults prefer the live official endpoints until that box is repaired, then the archive can
+be promoted back to first in `RPC_URLS`.
 
 ## Stack
 - TypeScript (Node 20+, ESM), pnpm workspaces
